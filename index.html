@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Hành Toán 12 - Chương 1</title>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']], processEscapes: true },
+            options: { enableMenu: false }, chtml: { scale: 0.95 }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f4f8; margin: 0; padding: 15px; color: #333; line-height: 1.5; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #1e3a8a; font-size: 22px; text-transform: uppercase; margin-bottom: 25px; }
+        .student-info { display: flex; gap: 15px; margin-bottom: 30px; padding: 15px; background: #e2e8f0; border-radius: 8px; }
+        .student-info input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; font-size: 15px; }
+        .question { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dashed #cbd5e1; }
+        .question-title { font-weight: 600; margin-bottom: 12px; font-size: 16px; color: #1e293b; }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option-label { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1px solid #f1f5f9; transition: 0.2s; }
+        .option-label:hover { background: #f8fafc; }
+        
+        /* Cấu hình hiển thị hình ảnh đồ thị, bảng biểu mượt mà, tự co giãn trên điện thoại */
+        .quiz-img { display: block; max-width: 100%; height: auto; max-height: 280px; margin: 12px auto; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #fff; padding: 5px; }
+        
+        .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #fff; }
+        .tf-table th, .tf-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; font-size: 15px; }
+        .tf-table th { background: #f1f5f9; color: #334155; }
+        .tf-table td:first-child { text-align: left; width: 65%; }
+        
+        input[type="text"].short-answer { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; margin-top: 8px; }
+        
+        /* Khung bôi màu đáp án hiển thị cho học sinh */
+        .correct-choice { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; font-weight: bold; }
+        .incorrect-choice { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        .feedback-text { font-size: 14px; font-weight: bold; margin-top: 6px; display: none; color: #dc2626; }
+
+        .result-box { display: none; background: #ecfdf5; border: 2px solid #10b981; border-radius: 8px; padding: 20px; margin-bottom: 25px; text-align: center; color: #065f46; }
+        .result-box h2 { margin: 0 0 5px 0; font-size: 20px; }
+        .result-box .score { font-size: 42px; font-weight: 900; color: #059669; margin: 5px 0; }
+        
+        button { display: block; width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        button:hover { background: #1d4ed8; }
+        button:disabled { background: #93c5fd; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>THỰC HÀNH TOÁN 12 - CHƯƠNG 1</h1>
+    
+    <div id="resultBox" class="result-box">
+        <h2>KẾT QUẢ BÀI LÀM CỦA EM</h2>
+        <div class="score"><span id="totalScore">0</span> / 12</div>
+        <p style="margin: 0; font-size: 14px; font-weight: bold; color: #047857;">Kết quả đã nộp thành công. Em hãy kéo xuống xem câu Đúng (Xanh) và câu Sai (Đỏ).</p>
+    </div>
+    
+    <form id="quizForm">
+        <div class="student-info">
+            <input type="text" id="studentName" placeholder="Họ và tên học sinh" required>
+            <input type="text" id="studentClass" placeholder="Lớp" required>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 1: Cho hàm số $y=f(x)$ có bảng biến thiên như sau:</div>
+            
+            <img src="THAY_LINK_ANH_BANG_BIEN_THIEN_CAU_1_VAO_DAY" class="quiz-img" alt="Bảng biến thiên câu 1">
+            
+            <div class="options">
+                <label class="option-label" id="label_q1_A"><input type="radio" name="q1" value="A"> A. $(-2;+\infty)$</label>
+                <label class="option-label" id="label_q1_B"><input type="radio" name="q1" value="B"> B. $(-2;3)$</label>
+                <label class="option-label" id="label_q1_C"><input type="radio" name="q1" value="C"> C. $(3;+\infty)$</label>
+                <label class="option-label" id="label_q1_D"><input type="radio" name="q1" value="D"> D. $(-\infty;-2)$</label>
+            </div>
+            <div id="fb_q1" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 2: Cho hàm số $y=f(x)$ có bảng xét dấu đạo hàm như sau:</div>
+            
+            <img src="THAY_LINK_ANH_BANG_XET_DAU_CAU_2_VAO_DAY" class="quiz-img" alt="Bảng xét dấu câu 2">
+            
+            <div class="options">
+                <label class="option-label" id="label_q2_A"><input type="radio" name="q2" value="A"> A. Hàm số đồng biến trên khoảng $(-2;0)$.</label>
+                <label class="option-label" id="label_q2_B"><input type="radio" name="q2" value="B"> B. Hàm số đồng biến trên khoảng $(-\infty;0)$.</label>
+                <label class="option-label" id="label_q2_C"><input type="radio" name="q2" value="C"> C. Hàm số nghịch biến trên khoảng $(0;2)$.</label>
+                <label class="option-label" id="label_q2_D"><input type="radio" name="q2" value="D"> D. Hàm số nghịch biến trên khoảng $(-\infty;-2)$.</label>
+            </div>
+            <div id="fb_q2" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 3: Cho hàm số $y=x^{3}-2x^{2}+x+1$. Mệnh đề nào dưới đây đúng?</div>
+            <div class="options">
+                <label class="option-label" id="label_q3_A"><input type="radio" name="q3" value="A"> A. Hàm số nghịch biến trên khoảng $(\frac{1}{3};1)$</label>
+                <label class="option-label" id="label_q3_B"><input type="radio" name="q3" value="B"> B. Hàm số nghịch biến trên khoảng $(-\infty;\frac{1}{3})$</label>
+                <label class="option-label" id="label_q3_C"><input type="radio" name="q3" value="C"> C. Hàm số đồng biến trên khoảng $(\frac{1}{3};1)$</label>
+                <label class="option-label" id="label_q3_D"><input type="radio" name="q3" value="D"> D. Hàm số nghịch biến trên khoảng $(1;+\infty)$</label>
+            </div>
+            <div id="fb_q3" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 4: Cho hàm $f(x)$ có đạo hàm $f^{\prime}(x)=x(x-2)^{2}$, $\forall x\in\mathbb{R}$. Số điểm cực trị của hàm số đã cho là:</div>
+            <div class="options">
+                <label class="option-label" id="label_q4_A"><input type="radio" name="q4" value="A"> A. 2</label>
+                <label class="option-label" id="label_q4_B"><input type="radio" name="q4" value="B"> B. 1</label>
+                <label class="option-label" id="label_q4_C"><input type="radio" name="q4" value="C"> C. 0</label>
+                <label class="option-label" id="label_q4_D"><input type="radio" name="q4" value="D"> D. 3</label>
+            </div>
+            <div id="fb_q4" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 5: Tìm giá trị cực đại $y_{CĐ}$ của hàm số $y=x^{3}-3x+2$.</div>
+            <div class="options">
+                <label class="option-label" id="label_q5_A"><input type="radio" name="q5" value="A"> A. $y_{CĐ}=4$</label>
+                <label class="option-label" id="label_q5_B"><input type="radio" name="q5" value="B"> B. $y_{CĐ}=1$</label>
+                <label class="option-label" id="label_q5_C"><input type="radio" name="q5" value="C"> C. $y_{CĐ}=0$</label>
+                <label class="option-label" id="label_q5_D"><input type="radio" name="q5" value="D"> D. $y_{CĐ}=-1$</label>
+            </div>
+            <div id="fb_q5" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 6: Cho hàm số $y=f(x)$ liên tục trên đoạn $[-1;3]$ và có đồ thị như hình vẽ bên. Giá trị của $M-m$ bằng:</div>
+            <div class="options">
+                <label class="option-label" id="label_q6_A"><input type="radio" name="q6" value="A"> A. 0</label>
+                <label class="option-label" id="label_q6_B"><input type="radio" name="q6" value="B"> B. 1</label>
+                <label class="option-label" id="label_q6_C"><input type="radio" name="q6" value="C"> C. 4</label>
+                <label class="option-label" id="label_q6_D"><input type="radio" name="q6" value="D"> D. 5</label>
+            </div>
+            <div id="fb_q6" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 7: Giá trị nhỏ nhất của hàm số $f(x)=x^{3}-3x$ trên đoạn $[-3;3]$ bằng:</div>
+            <div class="options">
+                <label class="option-label" id="label_q7_A"><input type="radio" name="q7" value="A"> A. 18</label>
+                <label class="option-label" id="label_q7_B"><input type="radio" name="q7" value="B"> B. -18</label>
+                <label class="option-label" id="label_q7_C"><input type="radio" name="q7" value="C"> C. -2</label>
+                <label class="option-label" id="label_q7_D"><input type="radio" name="q7" value="D"> D. 2</label>
+            </div>
+            <div id="fb_q7" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 8: Giá trị lớn nhất của hàm số $f(x)=-0,3t^{3}+36t^{2}+1800t-48000$ trên miền $t\ge0$ là:</div>
+            
+            <img src="THAY_LINK_ANH_DO_THI_CAU_8_VAO_DAY" class="quiz-img" alt="Hình vẽ minh họa câu 8">
+            
+            <div class="options">
+                <label class="option-label" id="label_q8_A"><input type="radio" name="q8" value="A"> A. 180</label>
+                <label class="option-label" id="label_q8_B"><input type="radio" name="q8" value="B"> B. 219000</label>
+                <label class="option-label" id="label_q8_C"><input type="radio" name="q8" value="C"> C. 192000</label>
+                <label class="option-label" id="label_q8_D"><input type="radio" name="q8" value="D"> D. 2000</label>
+            </div>
+            <div id="fb_q8" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 9. Chọn Đúng hoặc Sai cho các mệnh đề sau, với hàm số $f(x)=\frac{1}{3}x^{3}-2x^{2}+3x+1$:</div>
+            <table class="tf-table">
+                <tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr>
+                <tr id="row_q9a"><td>a) Hàm số đã cho có đạo hàm là $f^{\prime}(x)=x^{2}-4x+3$.</td><td><input type="radio" name="q9a" value="Đúng"></td><td><input type="radio" name="q9a" value="Sai"></td></tr>
+                <tr id="row_q9b"><td>b) Phương trình $f^{\prime}(x)=0$ có tập nghiệm là $S=\{1;3\}$.</td><td><input type="radio" name="q9b" value="Đúng"></td><td><input type="radio" name="q9b" value="Sai"></td></tr>
+                <tr id="row_q9c"><td>c) Hàm số đã cho nghịch biến trên khoảng $(1; 3)$.</td><td><input type="radio" name="q9c" value="Đúng"></td><td><input type="radio" name="q9c" value="Sai"></td></tr>
+                <tr id="row_q9d"><td>d) Giá trị cực đại của hàm số đã cho bằng 1.</td><td><input type="radio" name="q9d" value="Đúng"></td><td><input type="radio" name="q9d" value="Sai"></td></tr>
+            </table>
+            <div id="fb_q9" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 10. Chọn Đúng hoặc Sai cho các mệnh đề sau, với hàm số $f(x)=x-\sin 2x$:</div>
+            <table class="tf-table">
+                <tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr>
+                <tr id="row_q10a"><td>a) $f(0)=0;$ $f(\pi)=3,14$</td><td><input type="radio" name="q10a" value="Đúng"></td><td><input type="radio" name="q10a" value="Sai"></td></tr>
+                <tr id="row_q10b"><td>b) $f^{\prime}(x)=1-2\sin 2x$</td><td><input type="radio" name="q10b" value="Đúng"></td><td><input type="radio" name="q10b" value="Sai"></td></tr>
+                <tr id="row_q10c"><td>c) Phương trình $f^{\prime}(x)=0$ trên đoạn $[0; \pi]$ có các nghiệm là $\frac{\pi}{6}; \frac{5\pi}{6}$</td><td><input type="radio" name="q10c" value="Đúng"></td><td><input type="radio" name="q10c" value="Sai"></td></tr>
+                <tr id="row_q10d"><td>d) Giá trị lớn nhất của hàm số $f(x)$ trên $[0;\pi]$ là $\frac{5\pi}{6}-\frac{\sqrt{3}}{2}$</td><td><input type="radio" name="q10d" value="Đúng"></td><td><input type="radio" name="q10d" value="Sai"></td></tr>
+            </table>
+            <div id="fb_q10" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 11: Tìm $x$ để hộp nhận được có thể tích lớn nhất.</div>
+            <input type="text" id="q11" class="short-answer" placeholder="Nhập đáp số cụ thể">
+            <div id="fb_q11" class="feedback-text"></div>
+        </div>
+
+        <div class="question">
+            <div class="question-title">Câu 12: Cực đại lợi nhuận của xí nghiệp A khi đó đạt bao nhiêu sản phẩm?</div>
+            <input type="text" id="q12" class="short-answer" placeholder="Nhập số sản phẩm cụ thể">
+            <div id="fb_q12" class="feedback-text"></div>
+        </div>
+
+        <button type="submit" id="submitBtn">NỘP BÀI KIỂM TRA</button>
+    </form>
+</div>
+
+<script>
+    // ================== THẦY CẤU HÌNH ĐƯỜNG LINK FORM Ở ĐÂY ==================
+    const FORM_URL = "THAY_THE_LINK_FORM_RESPONSE_CUA_THAY_VAO_DAY";
+    const ENTRY_NAME = "entry.11111111";  // Mã trường Họ và tên
+    const ENTRY_CLASS = "entry.22222222"; // Mã trường Lớp
+    const ENTRY_DATA = "entry.33333333";  // Mã trường Dữ liệu chuỗi
+    const ENTRY_SCORE = "entry.44444444"; // Mã trường Tổng điểm
+
+    // ĐÁP ÁN CHUẨN TỪ PDF ĐỂ HỆ THỐNG TỰ CHẤM ĐIỂM
+    const ANSWER_KEY = {
+        q1: "B", q2: "A", q3: "A", q4: "B", q5: "A", q6: "D", q7: "B", q8: "B",
+        q9: { a: "Đúng", b: "Đúng", c: "Đúng", d: "Sai" },
+        q10: { a: "Đúng", b: "Sai", c: "Sai", d: "Sai" },
+        q11: "2", q12: "52"
+    };
+
+    // Hàm tính điểm lũy tiến cho Câu Đúng/Sai (Phần 2) theo yêu cầu của thầy
+    function calculateTFScore(correctCount) {
+        if (correctCount === 1) return 0.1;
+        if (correctCount === 2) return 0.25;
+        if (correctCount === 3) return 0.5;
+        if (correctCount === 4) return 1.0;
+        return 0.0;
+    }
+
+    document.getElementById('quizForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nameInput = document.getElementById('studentName').value.trim();
+        const classInput = document.getElementById('studentClass').value.trim();
+
+        document.getElementById('submitBtn').innerText = "Đang gửi bài...";
+        document.getElementById('submitBtn').disabled = true;
+
+        let finalScore = 0;
+        let logs = []; // Chuỗi chứa đáp án phân cách bằng dấu gạch đứng | để lát Google Sheets băm ô
+
+        // 1. CHẤM PHẦN I: ABCD (Mỗi câu đúng 1 điểm)
+        for (let i = 1; i <= 8; i++) {
+            const studentAns = document.querySelector(`input[name="q${i}"]:checked`)?.value || 'Trống';
+            const correctAns = ANSWER_KEY[`q${i}`];
+            
+            let status = "";
+            if (studentAns === correctAns) {
+                finalScore += 1;
+                status = "ĐÚNG";
+                document.getElementById(`label_q${i}_${correctAns}`).classList.add('correct-choice');
+            } else {
+                status = `SAI (ĐÁ: ${correctAns})`;
+                document.getElementById(`label_q${i}_${correctAns}`).classList.add('correct-choice');
+                if(studentAns !== 'Trống') document.getElementById(`label_q${i}_${studentAns}`).classList.add('incorrect-choice');
+            }
+            logs.push(`${studentAns} [${status}]`);
+        }
+
+        // 2. CHẤM PHẦN II: CÂU ĐÚNG SAI (Tính điểm lũy tiến 0.1 -> 1.0)
+        // --- Câu 9 ---
+        let q9Correct = 0;
+        ['a', 'b', 'c', 'd'].forEach(k => {
+            const ans = document.querySelector(`input[name="q9${k}"]:checked`)?.value || 'Trống';
+            const correctAns = ANSWER_KEY.q9[k];
+            let status = (ans === correctAns) ? "ĐÚNG" : `SAI (ĐÁ: ${correctAns})`;
+            if (ans === correctAns) { q9Correct++; document.getElementById(`row_q9${k}`).classList.add('correct-choice'); }
+            else if (ans !== 'Trống') { document.getElementById(`row_q9${k}`).classList.add('incorrect-choice'); }
+            logs.push(`9${k}-${ans} [${status}]`);
+        });
+        finalScore += calculateTFScore(q9Correct);
+        document.getElementById('fb_q9').innerText = `Đáp án chuẩn Câu 9: a-Đúng, b-Đúng, c-Đúng, d-Sai.`;
+        document.getElementById('fb_q9').style.display = 'block';
+
+        // --- Câu 10 ---
+        let q10Correct = 0;
+        ['a', 'b', 'c', 'd'].forEach(k => {
+            const ans = document.querySelector(`input[name="q10${k}"]:checked`)?.value || 'Trống';
+            const correctAns = ANSWER_KEY.q10[k];
+            let status = (ans === correctAns) ? "ĐÚNG" : `SAI (ĐÁ: ${correctAns})`;
+            if (ans === correctAns) { q10Correct++; document.getElementById(`row_q10${k}`).classList.add('correct-choice'); }
+            else if (ans !== 'Trống') { document.getElementById(`row_q10${k}`).classList.add('incorrect-choice'); }
+            logs.push(`10${k}-${ans} [${status}]`);
+        });
+        finalScore += calculateTFScore(q10Correct);
+        document.getElementById('fb_q10').innerText = `Đáp án chuẩn Câu 10: a-Đúng, b-Sai, c-Sai, d-Sai.`;
+        document.getElementById('fb_q10').style.display = 'block';
+
+        // 3. CHẤM PHẦN III: TRẢ LỜI NGẮN (Mỗi câu đúng 1 điểm)
+        ['q11', 'q12'].forEach((q, idx) => {
+            const cNum = idx + 11;
+            const ans = document.getElementById(q).value.trim() || 'Trống';
+            const correctAns = ANSWER_KEY[q];
+            let status = "";
+            
+            if (ans === correctAns) {
+                finalScore += 1;
+                status = "ĐÚNG";
+                document.getElementById(q).style.backgroundColor = "#d1fae5";
+            } else {
+                status = `SAI (ĐÁ: ${correctAns})`;
+                document.getElementById(q).style.backgroundColor = "#fee2e2";
+                document.getElementById(`fb_${q}`).innerText = `Đáp án đúng: ${correctAns}`;
+                document.getElementById(`fb_${q}`).style.display = 'block';
+            }
+            logs.push(`${ans} [${status}]`);
+        });
+
+        // Làm tròn điểm số đến 2 chữ số thập phân
+        finalScore = Math.round(finalScore * 100) / 100;
+
+        // Đóng gói gửi dữ liệu ngầm lên Google Form
+        const formData = new FormData();
+        formData.append(ENTRY_NAME, nameInput);
+        formData.append(ENTRY_CLASS, classInput);
+        formData.append(ENTRY_DATA, logs.join("|")); // Nối dữ liệu bằng dấu gạch đứng |
+        formData.append(ENTRY_SCORE, finalScore);
+
+        fetch(FORM_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: formData
+        })
+        .then(() => {
+            // Hiện hộp điểm trên điện thoại học sinh
+            document.getElementById('totalScore').innerText = finalScore;
+            document.getElementById('resultBox').style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            alert(`Nộp bài thành công! Điểm của em: ${finalScore} điểm.`);
+            document.getElementById('submitBtn').innerText = "ĐÃ NỘP BÀI THÀNH CÔNG";
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Lỗi kết nối, em vui lòng kiểm tra lại mạng mạng.");
+            document.getElementById('submitBtn').disabled = false;
+        });
+    });
+</script>
+</body>
+</html>
